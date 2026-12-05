@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow — список задач</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="logo-icon">✓</div><span>Task<span class="accent">Flow</span></span></div>
+  <p id="today"></p>
+</header>
+
+<main>
+  <section class="card">
+    <form id="todoForm" class="add-form">
+      <input id="todoInput" type="text" placeholder="Что нужно сделать?" maxlength="120" required>
+      <button type="submit">Добавить</button>
+    </form>
+
+    <div class="progress">
+      <div class="progress-text">
+        <span>Прогресс</span>
+        <b id="progressText">0 из 0</b>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="filters">
+      <button data-filter="all" class="active">Все</button>
+      <button data-filter="active">Активные</button>
+      <button data-filter="completed">Выполненные</button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+
+    <div class="card-footer">
+      <span id="counter"></span>
+      <button class="link-btn" id="clearBtn">Очистить выполненные</button>
+    </div>
+  </section>
+
+  <button class="api-btn" id="reloadBtn">↻ Загрузить задачи из API</button>
+  <p class="status" id="status"></p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

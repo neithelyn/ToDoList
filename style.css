@@ -1,0 +1,122 @@
+:root {
+  --violet: #3D2C8D;
+  --coral: #FF7A59;
+  --mint: #22B07D;
+  --light: #F6F4FB;
+  --white: #FFFFFF;
+  --gray: #6B7280;
+  --border: #E6E1F5;
+  --error: #E5484D;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+button, input { font-family: inherit; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--light);
+  color: var(--violet);
+  min-height: 100vh;
+}
+
+header {
+  background: var(--violet);
+  color: var(--white);
+  padding: 22px 16px 90px;
+  text-align: center;
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 26px; font-weight: 700; letter-spacing: 0.5px;
+}
+.logo-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--coral); color: var(--violet);
+  display: grid; place-items: center; font-size: 22px; font-weight: 800;
+}
+.logo .accent { color: var(--coral); }
+header p { margin-top: 8px; opacity: 0.8; font-size: 15px; }
+header p::first-letter { text-transform: uppercase; }
+
+main { max-width: 620px; margin: -64px auto 40px; padding: 0 16px; }
+
+.card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 12px 40px rgba(61, 44, 141, 0.12);
+}
+
+.add-form { display: flex; gap: 10px; }
+.add-form input {
+  flex: 1; min-width: 0; padding: 14px; font-size: 17px; color: var(--violet);
+  border: 2px solid var(--border); border-radius: 14px; outline: none;
+  transition: border-color 0.2s;
+}
+.add-form input:focus { border-color: var(--coral); }
+.add-form button {
+  padding: 14px 22px; border: none; border-radius: 14px; cursor: pointer;
+  background: var(--coral); color: var(--violet); font-size: 16px; font-weight: 700;
+}
+.add-form button:hover { filter: brightness(0.95); }
+
+.progress { margin-top: 22px; }
+.progress-text {
+  display: flex; justify-content: space-between; font-size: 14px; color: var(--gray); margin-bottom: 8px;
+}
+.progress-text b { color: var(--violet); }
+.progress-bar { height: 10px; background: var(--light); border-radius: 999px; overflow: hidden; }
+.progress-fill {
+  height: 100%; width: 0; background: var(--mint); border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.filters { display: flex; gap: 8px; margin: 22px 0 8px; flex-wrap: wrap; }
+.filters button {
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600;
+  border: 2px solid var(--border); background: var(--white); color: var(--violet);
+}
+.filters button.active { background: var(--violet); border-color: var(--violet); color: var(--white); }
+
+.list { list-style: none; }
+.list li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 4px; border-bottom: 1px solid var(--border);
+}
+.check {
+  width: 24px; height: 24px; flex-shrink: 0; border-radius: 8px; cursor: pointer;
+  border: 2px solid var(--border); background: var(--white);
+  display: grid; place-items: center; color: var(--white); font-size: 14px; font-weight: 800;
+}
+.list li.done .check { background: var(--mint); border-color: var(--mint); }
+.list li span { flex: 1; font-size: 16px; word-break: break-word; }
+.list li.done span { text-decoration: line-through; color: var(--gray); }
+.delete {
+  border: none; background: none; cursor: pointer; font-size: 18px;
+  color: var(--error); opacity: 0.5; padding: 4px 8px;
+}
+.delete:hover { opacity: 1; }
+.list .empty { justify-content: center; color: var(--gray); border-bottom: none; padding: 26px 0; }
+
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 16px; font-size: 14px; color: var(--gray);
+}
+.link-btn { border: none; background: none; color: var(--violet); font-weight: 600; cursor: pointer; font-size: 14px; }
+.link-btn:hover { color: var(--coral); }
+
+.api-btn {
+  display: block; width: 100%; margin-top: 18px; padding: 14px; cursor: pointer;
+  border: 2px dashed var(--violet); border-radius: 14px; background: transparent;
+  color: var(--violet); font-size: 15px; font-weight: 700;
+}
+.api-btn:hover { background: var(--white); }
+
+.status { margin-top: 12px; text-align: center; font-size: 13px; color: var(--gray); min-height: 18px; }
+.status.error { color: var(--error); }
+
+@media (max-width: 600px) {
+  .card { padding: 20px; }
+  .add-form button { padding: 14px 16px; }
+  .filters button { padding: 7px 12px; font-size: 13px; }
+}
